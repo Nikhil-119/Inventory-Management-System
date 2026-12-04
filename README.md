@@ -1,6 +1,6 @@
 # Inventory Management System
 
-A beginner-friendly full-stack inventory application built with Java 17, Spring Boot, Spring Data JPA, MySQL, React, Vite and Axios.
+A full-stack inventory management application built with Java, Spring Boot, React and MySQL. Supports product, category and supplier management, stock-in/stock-out operations, transaction history and low-stock alerts.
 
 ## Current functionality
 
@@ -10,7 +10,6 @@ A beginner-friendly full-stack inventory application built with Java 17, Spring 
 - Prevents stock-out when available quantity is insufficient.
 - Records stock transaction history.
 - Dashboard statistics and low-stock alerts.
-- MySQL persistence and basic request validation.
 
 ## Requirements
 
@@ -21,7 +20,12 @@ A beginner-friendly full-stack inventory application built with Java 17, Spring 
 
 ## 1. Configure MySQL
 
-Open `backend/src/main/resources/application.properties` and replace `YOUR_MYSQL_PASSWORD` with your local MySQL root password.
+Open `backend/src/main/resources/application.properties` and update the following properties with your local MySQL credentials:
+
+```properties
+spring.datasource.username=YOUR_MYSQL_USERNAME
+spring.datasource.password=YOUR_MYSQL_PASSWORD
+```
 
 The application creates `inventory_db` automatically when it connects, provided the MySQL user has permission to create databases.
 
@@ -34,7 +38,7 @@ cd backend
 mvn spring-boot:run
 ```
 
-Backend URL: http://localhost:8080
+Backend URL: http://localhost:8083
 
 ## 3. Run the React frontend
 
@@ -92,14 +96,6 @@ Open the URL printed by Vite, normally http://localhost:5173.
 
 Use the same JSON at `/api/stock/in`. For stock removal, use `/api/stock/out`.
 
-## Important implementation notes
 
-- Stock quantity and its transaction record are saved in one service method annotated with `@Transactional`.
-- The backend rejects stock-out requests that exceed available stock.
-- Product/category/supplier relations use JPA `@ManyToOne` mappings.
-- This starter version does not yet include authentication/JWT, role-based permissions, pagination, automated tests, or production deployment configuration. Add and test these before claiming them as implemented.
-- This is a learning/demo application. Before production use, add proper authentication, authorization, stricter validation, database migration management and concurrency-safe stock updates.
 
-## Suggested GitHub repository description
 
-A full-stack inventory management application built with Java, Spring Boot, React and MySQL. Supports product, category and supplier management, stock-in/stock-out operations, transaction history and low-stock alerts.
